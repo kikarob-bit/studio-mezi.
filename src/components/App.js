@@ -2,6 +2,12 @@ import logoCropUrl from '../assets/brand/mezi-logo-crop.png';
 import founderUrl from '../assets/brand/founder.jpeg';
 import visualizationUrl from '../assets/projects/project-vizualizace-mezi.png';
 import bedroomUrl from '../assets/projects/project-loznice-mezi.png';
+import tinyHouseUrl from '../assets/projects/project-tiny-house.png';
+import tinyHouseInteriorUrl from '../assets/projects/project-tiny-house-interior.png';
+import familyHouse01Url from '../assets/projects/project-rodinny-dum-01.jpg';
+import familyHouse02Url from '../assets/projects/project-rodinny-dum-02.png';
+import familyHouse03Url from '../assets/projects/project-rodinny-dum-03.png';
+import familyHouse04Url from '../assets/projects/project-rodinny-dum-04.png';
 
 const services = [
   { title: 'Interiéry' },
@@ -13,24 +19,36 @@ const services = [
 
 const projects = [
   {
-    title: 'Rodinný interiér',
-    year: '2026',
-    type: 'Vizualizace',
-    image: visualizationUrl,
+    title: 'Rodinný prostor',
+    images: [{ src: visualizationUrl, alt: 'Rodinný prostor' }],
   },
   {
     title: 'Ložnice v korunách',
-    year: '2026',
-    type: 'Vizualizace',
-    image: bedroomUrl,
+    images: [{ src: bedroomUrl, alt: 'Ložnice v korunách' }],
+  },
+  {
+    title: 'Tiny house',
+    images: [
+      { src: tinyHouseUrl, alt: 'Tiny house exteriér' },
+      { src: tinyHouseInteriorUrl, alt: 'Tiny house interiér' },
+    ],
+  },
+  {
+    title: 'Rodinný dům',
+    images: [
+      { src: familyHouse01Url, alt: 'Rodinný dům pohled shora' },
+      { src: familyHouse02Url, alt: 'Rodinný dům obytný prostor' },
+      { src: familyHouse03Url, alt: 'Rodinný dům obývací pokoj' },
+      { src: familyHouse04Url, alt: 'Rodinný dům zahrada' },
+    ],
   },
 ];
 
 const navItems = [
   ['Manifest', '#manifest'],
-  ['Founder', '#founder'],
   ['Služby', '#services'],
   ['Projekty', '#projects'],
+  ['Founder', '#founder'],
   ['Kontakt', '#contact'],
 ];
 
@@ -50,6 +68,11 @@ export const createApp = () => `
     <a class="brand" href="#top" aria-label="MEZI. domů">
       <span class="brand__text">MEZI.</span>
     </a>
+    <button class="menu-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" data-menu-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
     <nav class="nav" aria-label="Hlavní navigace">
       ${navItems.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
     </nav>
@@ -90,21 +113,6 @@ export const createApp = () => `
       </div>
     </section>
 
-    <section class="founder section" id="founder">
-      <div class="founder__image image-frame reveal">
-        <img src="${founderUrl}" alt="Kristýna Robová" />
-      </div>
-      <div class="founder__copy">
-        <p class="kicker reveal">Founder</p>
-        <h2 class="reveal">Kristýna Robová</h2>
-        <p class="founder__statement">
-          ${splitLine('Interiér nevnímám jen jako krásný obraz.')}
-          ${splitLine('Vnímám ji jako možnost vytvářet místa,')}
-          ${splitLine('která člověka uzdravují.')}
-        </p>
-      </div>
-    </section>
-
     <section class="services section" id="services">
       <div class="section__intro">
         <p class="kicker reveal">Služby</p>
@@ -129,20 +137,53 @@ export const createApp = () => `
       ${projects
         .map(
           (project, index) => `
-            <article class="project panel" style="--project-image: url('${project.image}')">
-              <img src="${project.image}" alt="${project.title}" loading="${index === 0 ? 'eager' : 'lazy'}" />
-              <div class="project__overlay">
-                <p class="kicker reveal">Projekt</p>
-                <h2 data-splitting>${project.title}</h2>
-                <div class="project__meta reveal">
-                  <span>${project.year}</span>
-                  <span>${project.type}</span>
-                </div>
+            <article class="project panel" data-project-gallery>
+              <div class="project__media">
+                ${project.images
+                  .map(
+                    (image, imageIndex) => `
+                      <img
+                        class="project__image ${imageIndex === 0 ? 'is-active' : ''}"
+                        src="${image.src}"
+                        alt="${image.alt}"
+                        loading="${index === 0 && imageIndex === 0 ? 'eager' : 'lazy'}"
+                        data-gallery-image
+                      />
+                    `,
+                  )
+                  .join('')}
               </div>
+              <div class="project__overlay">
+                <h2 data-splitting>${project.title}</h2>
+              </div>
+              ${
+                project.images.length > 1
+                  ? `<div class="project__controls" aria-label="${project.title} galerie">
+                      <button type="button" data-gallery-prev aria-label="Předchozí obrázek">←</button>
+                      <span data-gallery-count>1 / ${project.images.length}</span>
+                      <button type="button" data-gallery-next aria-label="Další obrázek">→</button>
+                    </div>`
+                  : ''
+              }
             </article>
           `,
         )
         .join('')}
+    </section>
+
+    <section class="founder section" id="founder">
+      <div class="founder__image image-frame reveal">
+        <img src="${founderUrl}" alt="Kristýna Robová" />
+      </div>
+      <div class="founder__copy">
+        <p class="kicker reveal">Founder</p>
+        <h2 class="reveal">Kristýna Robová</h2>
+        <p class="founder__statement">
+          ${splitLine('Interiér nevnímám jen jako krásný obraz.')}
+          ${splitLine('Vnímám ji jako možnost vytvářet místa,')}
+          ${splitLine('která člověka uzdravují.')}
+        </p>
+      </div>
     </section>
 
     <section class="contact section" id="contact">
@@ -151,9 +192,9 @@ export const createApp = () => `
         <h2>
           ${splitLine('Začneme rozhovorem.')}
         </h2>
-        <a class="contact__email reveal" href="mailto:mezi@studio.cz">mezi@studio.cz</a>
+        <a class="contact__email reveal" href="mailto:projects@studio-mezi.cz">projects@studio-mezi.cz</a>
       </div>
-      <form class="contact-form reveal" aria-label="Kontaktní formulář" action="mailto:mezi@studio.cz" method="post" enctype="text/plain">
+      <form class="contact-form reveal" aria-label="Kontaktní formulář" action="mailto:projects@studio-mezi.cz" method="post" enctype="text/plain">
         <label>
           <span>Jméno</span>
           <input type="text" name="name" autocomplete="name" />
@@ -163,7 +204,7 @@ export const createApp = () => `
           <input type="email" name="email" autocomplete="email" />
         </label>
         <label>
-          <span>O čem má prostor být?</span>
+          <span>Zpráva</span>
           <textarea name="message" rows="5"></textarea>
         </label>
         <button type="submit">Začít dialog</button>

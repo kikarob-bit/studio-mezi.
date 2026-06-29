@@ -6,6 +6,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion() {
   initCursor();
+  initProjectGalleries();
+  initMobileNav();
 
   const lenis = new Lenis({
     duration: 1.35,
@@ -93,11 +95,11 @@ export function initMotion() {
   });
 
   gsap.utils.toArray('.project').forEach((project) => {
-    const image = project.querySelector('img');
+    const images = project.querySelectorAll('[data-gallery-image]');
     const words = project.querySelectorAll('.word');
 
     gsap.fromTo(
-      image,
+      images,
       { scale: 1.16 },
       {
         scale: 1,
@@ -126,6 +128,54 @@ export function initMotion() {
         },
       },
     );
+  });
+}
+
+function initMobileNav() {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const links = document.querySelectorAll('.nav a');
+
+  if (!header || !toggle) return;
+
+  const setOpen = (isOpen) => {
+    header.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Zavřít navigaci' : 'Otevřít navigaci');
+  };
+
+  toggle.addEventListener('click', () => {
+    setOpen(!header.classList.contains('is-open'));
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+}
+
+function initProjectGalleries() {
+  document.querySelectorAll('[data-project-gallery]').forEach((gallery) => {
+    const images = [...gallery.querySelectorAll('[data-gallery-image]')];
+    const prev = gallery.querySelector('[data-gallery-prev]');
+    const next = gallery.querySelector('[data-gallery-next]');
+    const count = gallery.querySelector('[data-gallery-count]');
+
+    if (images.length < 2 || !prev || !next || !count) return;
+
+    let activeIndex = 0;
+
+    const update = (direction) => {
+      activeIndex = (activeIndex + direction + images.length) % images.length;
+
+      images.forEach((image, index) => {
+        image.classList.toggle('is-active', index === activeIndex);
+      });
+
+      count.textContent = `${activeIndex + 1} / ${images.length}`;
+    };
+
+    prev.addEventListener('click', () => update(-1));
+    next.addEventListener('click', () => update(1));
   });
 }
 
