@@ -92,7 +92,7 @@ export const createApp = () => `
         <p class="hero__manifest reveal">
           Každý projekt začíná člověkem.<br />
           Nejdřív nasloucháme.<br />
-          Teprve potom navrhujeme.
+          Teprve poté navrhujeme.
         </p>
       </div>
       <a class="scroll-cue" href="#manifest" aria-label="Pokračovat na manifest">
@@ -180,7 +180,7 @@ export const createApp = () => `
         <h2 class="reveal">Kristýna Robová</h2>
         <p class="founder__statement">
           ${splitLine('Interiér nevnímám jen jako krásný obraz.')}
-          ${splitLine('Vnímám ji jako možnost vytvářet místa,')}
+          ${splitLine('Vnímám ho jako možnost vytvářet místa,')}
           ${splitLine('která člověka uzdravují.')}
         </p>
       </div>
